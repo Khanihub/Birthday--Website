@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Birthday Cake</title>
+    <link rel="stylesheet" href="cake.css" />
+  </head>
+  <body>
+    <!-- Birthday Cake -->
+    <div class="cake-container">
+      <!-- Plate -->
+      <div class="plate"></div>
+
+      <!-- Tier 1 (Bottom) -->
+      <div class="cake-tier-1">
+        <div class="frosting-1">
+          <div class="drip" style="left: 15%"></div>
+          <div class="drip" style="left: 35%"></div>
+          <div class="drip" style="left: 55%"></div>
+          <div class="drip" style="left: 75%"></div>
+        </div>
+        <div class="ribbon" style="top: 40%"></div>
+      </div>
+
+      <!-- Tier 2 (Middle) -->
+      <div class="cake-tier-2">
+        <div class="frosting-2">
+          <div class="drip" style="left: 20%"></div>
+          <div class="drip" style="left: 50%"></div>
+          <div class="drip" style="left: 80%"></div>
+        </div>
+        <div class="ribbon" style="top: 45%"></div>
+      </div>
+
+      <!-- Tier 3 (Top) -->
+      <div class="cake-tier-3">
+        <div class="frosting-3">
+          <div class="drip" style="left: 25%"></div>
+          <div class="drip" style="left: 60%"></div>
+        </div>
+        <!-- Bow on top -->
+        <div class="bow">
+          <div class="bow-left"></div>
+          <div class="bow-right"></div>
+          <div class="bow-center"></div>
+        </div>
+      </div>
+
+      <!-- Candles -->
+      <div class="candle-container" id="candleContainer">
+        <div class="candle">
+          <div class="flame"></div>
+          <div class="smoke"></div>
+        </div>
+        <div class="candle">
+          <div class="flame"></div>
+          <div class="smoke"></div>
+        </div>
+        <div class="candle">
+          <div class="flame"></div>
+          <div class="smoke"></div>
+        </div>
+        <div class="candle">
+          <div class="flame"></div>
+          <div class="smoke"></div>
+        </div>
+        <div class="candle">
+          <div class="flame"></div>
+          <div class="smoke"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wish Message Popup -->
+    <div class="wish-message" id="wishMessage">
+      <h2>🎉 Happy Birthday! 🎉</h2>
+      <p>Make a wish, Bestie! May all your dreams come true! 🎂✨</p>
+      <button class="btn" onclick="closeWishMessage()">Thank you! ❤️</button>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+      <button class="btn" onclick="goBack()">◀ Back to Memory Lane</button>
+      <button class="btn" onclick="goNext()">Next Surprise ▶</button>
+    </div>
+
+    <script>
+      // Global variables
+      let candlesBlown = 0;
+      const totalCandles = 5;
+      let allCandlesBlown = false;
+
+      // Initialize when page loads
+      document.addEventListener("DOMContentLoaded", function () {
+        createStars();
+        createBalloons();
+        createConfetti();
+        addFlowers();
+
+        // Add event listeners for candle interaction
+        document.querySelectorAll(".candle").forEach((candle) => {
+          candle.addEventListener("click", blowOutCandle);
+          candle.addEventListener("touchstart", blowOutCandle);
+          candle.addEventListener("mouseover", function (e) {
+            if (e.buttons === 0) {
+              blowOutCandle.call(this);
+            }
+          });
+        });
+
+        // Touch support for mobile
+        document.addEventListener("touchmove", function (e) {
+          const touch = e.touches[0];
+          const element = document.elementFromPoint(
+            touch.clientX,
+            touch.clientY,
+          );
+          if (
+            element &&
+            element.classList.contains("candle") &&
+            !element.classList.contains("blown")
+          ) {
+            blowOutCandle.call(element);
+          }
+        });
+
+        // Keyboard shortcut
+        document.addEventListener("keypress", function (e) {
+          if (e.key === "b" || e.key === "B") {
+            blowRandomCandle();
+          }
+        });
+      });
+
+      // Create twinkling stars
+      function createStars() {
+        const numStars = 100;
+        for (let i = 0; i < numStars; i++) {
+          const star = document.createElement("div");
+          star.className = "stars";
+          star.style.left = `${Math.random() * 100}%`;
+          star.style.top = `${Math.random() * 100}%`;
+          star.style.animationDelay = `${Math.random() * 3}s`;
+          document.body.appendChild(star);
+        }
+      }
+
+      // Create floating balloons
+      function createBalloons() {
+        const colors = [
+          "linear-gradient(135deg, #ff6b9d, #c471ed)",
+          "linear-gradient(135deg, #a8edea, #fed6e3)",
+          "linear-gradient(135deg, #ffecd2, #fcb69f)",
+          "linear-gradient(135deg, #ff9a9e, #fecfef)",
+          "linear-gradient(135deg, #a18cd1, #fbc2eb)",
+        ];
+        const numBalloons = 12;
+
+        for (let i = 0; i < numBalloons; i++) {
+          const balloon = document.createElement("div");
+          balloon.className = "balloon";
+          balloon.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+          balloon.style.left = `${Math.random() * 100}%`;
+          balloon.style.animationDuration = `${12 + Math.random() * 8}s`;
+          balloon.style.animationDelay = `${Math.random() * 5}s`;
+          document.body.appendChild(balloon);
+        }
+      }
+
+      // Create confetti
+      function createConfetti() {
+        const colors = ["#ffd700", "#ff69b4", "#87ceeb", "#ff6347", "#9370db"];
+        const numConfetti = 60;
+
+        for (let i = 0; i < numConfetti; i++) {
+          const confetti = document.createElement("div");
+          confetti.className = "confetti";
+          confetti.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.left = `${Math.random() * 100}%`;
+          confetti.style.animationDuration = `${4 + Math.random() * 3}s`;
+          confetti.style.animationDelay = `${Math.random() * 5}s`;
+          document.body.appendChild(confetti);
+        }
+      }
+
+      // Add decorative flowers, pearls, hearts, and stars
+      function addFlowers() {
+        const positions = [
+          { tier: 1, left: "10%", top: "30%" },
+          { tier: 1, left: "85%", top: "50%" },
+          { tier: 2, left: "15%", top: "20%" },
+          { tier: 2, left: "80%", top: "40%" },
+          { tier: 3, left: "20%", top: "15%" },
+          { tier: 3, left: "75%", top: "35%" },
+        ];
+
+        positions.forEach((pos) => {
+          const flower = document.createElement("div");
+          flower.className = "flower";
+          flower.style.left = pos.left;
+          flower.style.top = pos.top;
+
+          // Add flower center
+          const center = document.createElement("div");
+          center.className = "flower-center";
+          flower.appendChild(center);
+
+          // Add two more petals
+          for (let i = 0; i < 2; i++) {
+            const petal = document.createElement("div");
+            petal.className = "flower-petal";
+            flower.appendChild(petal);
+          }
+
+          const tier = document.querySelector(`.cake-tier-${pos.tier}`);
+          if (tier) tier.appendChild(flower);
+        });
+
+        // Add pearls around the cake
+        addPearls();
+
+        // Add hearts
+        addHearts();
+
+        // Add stars
+        addStars();
+      }
+
+      // Add pearl decorations
+      function addPearls() {
+        const pearlPositions = [
+          {
+            tier: 1,
+            positions: [
+              "5%",
+              "15%",
+              "25%",
+              "35%",
+              "45%",
+              "55%",
+              "65%",
+              "75%",
+              "85%",
+              "95%",
+            ],
+          },
+          { tier: 2, positions: ["10%", "25%", "40%", "55%", "70%", "85%"] },
+          { tier: 3, positions: ["15%", "35%", "55%", "75%"] },
+        ];
+
+        pearlPositions.forEach((tierData) => {
+          tierData.positions.forEach((left, index) => {
+            const pearl = document.createElement("div");
+            pearl.className = "pearl";
+            pearl.style.left = left;
+            pearl.style.top = "-5px";
+            pearl.style.animationDelay = `${index * 0.2}s`;
+
+            const tier = document.querySelector(
+              `.cake-tier-${tierData.tier} .frosting-${tierData.tier}`,
+            );
+            if (tier) tier.appendChild(pearl);
+          });
+        });
+      }
+
+      // Add heart decorations
+      function addHearts() {
+        const heartPositions = [
+          { tier: 1, left: "25%", top: "15%" },
+          { tier: 1, left: "70%", top: "60%" },
+          { tier: 2, left: "30%", top: "55%" },
+          { tier: 2, left: "65%", top: "15%" },
+        ];
+
+        heartPositions.forEach((pos, index) => {
+          const heart = document.createElement("div");
+          heart.className = "heart";
+          heart.style.left = pos.left;
+          heart.style.top = pos.top;
+          heart.style.animationDelay = `${index * 0.3}s`;
+
+          const tier = document.querySelector(`.cake-tier-${pos.tier}`);
+          if (tier) tier.appendChild(heart);
+        });
+      }
+
+      // Add star decorations
+      function addStars() {
+        const starPositions = [
+          { tier: 1, left: "40%", top: "20%" },
+          { tier: 1, left: "60%", top: "70%" },
+          { tier: 2, left: "45%", top: "30%" },
+          { tier: 3, left: "50%", top: "45%" },
+        ];
+
+        starPositions.forEach((pos, index) => {
+          const star = document.createElement("div");
+          star.className = "cake-star";
+          star.style.left = pos.left;
+          star.style.top = pos.top;
+          star.style.animationDelay = `${index * 0.5}s`;
+
+          const tier = document.querySelector(`.cake-tier-${pos.tier}`);
+          if (tier) tier.appendChild(star);
+        });
+      }
+
+      // Blow out candle
+      function blowOutCandle() {
+        if (!this.classList.contains("blown")) {
+          this.classList.add("blown");
+          candlesBlown++;
+
+          createSparkleEffect(this);
+
+          if (candlesBlown === totalCandles && !allCandlesBlown) {
+            allCandlesBlown = true;
+            setTimeout(showWishMessage, 1000);
+          }
+        }
+      }
+
+      // Blow random candle
+      function blowRandomCandle() {
+        const unblownCandles = Array.from(
+          document.querySelectorAll(".candle:not(.blown)"),
+        );
+        if (unblownCandles.length > 0) {
+          const randomCandle =
+            unblownCandles[Math.floor(Math.random() * unblownCandles.length)];
+          blowOutCandle.call(randomCandle);
+        }
+      }
+
+      // Create sparkle effect
+      function createSparkleEffect(candle) {
+        const numSparkles = 15;
+        const candleRect = candle.getBoundingClientRect();
+
+        for (let i = 0; i < numSparkles; i++) {
+          const sparkle = document.createElement("div");
+          sparkle.className = "sparkle";
+          sparkle.style.left = `${
+            candleRect.left + Math.random() * candleRect.width
+          }px`;
+          sparkle.style.top = `${
+            candleRect.top + Math.random() * (candleRect.height / 2)
+          }px`;
+          sparkle.style.animation = `sparkle ${0.5 + Math.random() * 0.5}s forwards`;
+          document.body.appendChild(sparkle);
+
+          setTimeout(() => sparkle.remove(), 1000);
+        }
+      }
+
+      // Show wish message
+      function showWishMessage() {
+        document.getElementById("wishMessage").classList.add("show");
+        createFireworks();
+      }
+
+      // Close wish message
+      function closeWishMessage() {
+        document.getElementById("wishMessage").classList.remove("show");
+      }
+
+      // Create fireworks
+      function createFireworks() {
+        const numFireworks = 15;
+        const colors = ["#ffd700", "#ff69b4", "#87ceeb", "#ff6347", "#9370db"];
+
+        for (let i = 0; i < numFireworks; i++) {
+          setTimeout(() => {
+            const firework = document.createElement("div");
+            firework.className = "firework";
+            firework.style.left = `${10 + Math.random() * 80}%`;
+            firework.style.top = `${10 + Math.random() * 60}%`;
+            firework.style.backgroundColor =
+              colors[Math.floor(Math.random() * colors.length)];
+            firework.style.animation = `firework ${1 + Math.random()}s forwards`;
+            document.body.appendChild(firework);
+
+            setTimeout(() => firework.remove(), 2000);
+          }, i * 250);
+        }
+      }
+
+      // Navigation functions
+      function goBack() {
+        window.location.href = "memorylane.html";
+      }
+
+      function goNext() {
+        window.location.href = "letter.html";
+      }
+    </script>
+    <script src="music-player.js"></script>
+  </body>
+</html>

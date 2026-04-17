@@ -1,0 +1,559 @@
+/* ==================== GLOBAL RESET ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+}
+
+/* ==================== BODY & LAYOUT ==================== */
+html {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+  min-height: 100vh;
+  min-height: -webkit-fill-available; /* iOS Safari fix */
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 0;
+}
+
+/* ==================== CONTAINER ==================== */
+.container {
+  text-align: center;
+  z-index: 10;
+  padding: 2rem;
+  width: 90%;
+  max-width: 800px;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px); /* Safari support */
+  box-shadow: 0 8px 32px rgba(255, 105, 180, 0.3);
+  transition: all 0.5s ease;
+  margin: 1rem auto;
+  max-height: calc(100vh - 100px); /* Leave space for audio controls */
+  overflow-y: auto;
+}
+
+.container:hover {
+  box-shadow: 0 8px 32px rgba(255, 105, 180, 0.5);
+}
+
+/* ==================== TYPOGRAPHY ==================== */
+h1 {
+  font-size: clamp(2rem, 6vw, 3.5rem); /* Responsive font size */
+  color: #ff1493;
+  text-shadow: 2px 2px 8px rgba(255, 255, 255, 0.8);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: bounce-in 1.5s forwards 0.5s;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: clamp(1.2rem, 4vw, 1.8rem); /* Responsive font size */
+  color: #8a2be2;
+  margin-bottom: 2rem;
+  text-shadow: 1px 1px 4px rgba(255, 255, 255, 0.6);
+  opacity: 0;
+  line-height: 1.4;
+}
+
+/* ==================== TYPEWRITER EFFECT ==================== */
+.typewriter-container {
+  display: inline-block;
+  margin: 0 auto;
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+  min-height: 2.5rem;
+  height: auto;
+}
+
+.typewriter-text {
+    opacity: 0;
+    animation: fade-in 2s forwards 1s;
+}
+
+.cursor {
+  position: absolute;
+  right: -5px;
+  width: 3px;
+  height: 100%;
+  background-color: #8a2be2;
+  animation: blink 0.8s infinite;
+}
+
+/* ==================== BUTTONS ==================== */
+.next-button {
+  padding: clamp(0.8rem, 2vw, 1rem) clamp(2rem, 5vw, 3rem);
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  background: linear-gradient(45deg, #ff1493, #8a2be2);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 20, 147, 0.5);
+  transition: all 0.3s ease;
+  opacity: 0;
+  animation: fade-in 1s forwards 3s;
+  margin-top: 1rem;
+  white-space: nowrap;
+}
+
+.next-button:hover {
+  transform: scale(1.05) translateY(-5px);
+  box-shadow: 0 6px 20px rgba(255, 20, 147, 0.7);
+  background: linear-gradient(45deg, #8a2be2, #ff1493);
+}
+
+.next-button:active {
+  transform: scale(0.98) translateY(-2px);
+}
+
+/* ==================== AUDIO CONTROLS ==================== */
+.audio-controls {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 10px 15px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.audio-controls button {
+  background: none;
+  border: none;
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  cursor: pointer;
+  color: #ff1493;
+  transition: all 0.3s ease;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.audio-controls button:hover {
+  transform: scale(1.2);
+  color: #8a2be2;
+}
+
+.audio-controls input {
+  width: clamp(80px, 15vw, 100px);
+}
+
+/* ==================== DECORATIVE ELEMENTS ==================== */
+.confetti,
+.balloon,
+.heart,
+.star {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  z-index: 1;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.balloon {
+  width: 40px;
+  height: 50px;
+}
+
+.heart {
+  width: 25px;
+  height: 25px;
+}
+
+.star {
+  width: 15px;
+  height: 15px;
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(10deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes sway {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(20px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px white);
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  80% {
+    transform: scale(0.9);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ==================== RESPONSIVE BREAKPOINTS ==================== */
+
+/* Large Tablets and Small Laptops (768px - 1024px) */
+@media (max-width: 1024px) {
+  .container {
+    width: 85%;
+    padding: 1.8rem;
+    max-height: calc(100vh - 90px);
+  }
+}
+
+/* Tablets Portrait (768px) */
+@media (max-width: 768px) {
+  body {
+    padding: 0.5rem 0;
+  }
+
+  .container {
+    width: 90%;
+    padding: 1.5rem;
+    margin: 0.5rem auto;
+    max-height: calc(100vh - 80px);
+  }
+
+  h1 {
+    margin-bottom: 1rem;
+  }
+
+  .subtitle {
+    margin-bottom: 1.5rem;
+  }
+
+  .typewriter-container {
+    min-height: 2rem;
+  }
+
+  .audio-controls {
+    bottom: 15px;
+    right: 15px;
+    padding: 8px 12px;
+  }
+}
+
+/* Mobile Landscape (667px height) */
+@media (max-height: 667px) and (orientation: landscape) {
+  body {
+    padding: 0.25rem 0;
+  }
+
+  .container {
+    padding: 1rem 1.5rem;
+    margin: 0.25rem auto;
+    max-height: calc(100vh - 60px);
+  }
+
+  h1 {
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    margin-bottom: 1rem;
+  }
+
+  .next-button {
+    margin-top: 0.5rem;
+  }
+
+  .audio-controls {
+    bottom: 10px;
+    right: 10px;
+    padding: 6px 10px;
+  }
+}
+
+/* Mobile Portrait (480px) */
+@media (max-width: 480px) {
+  .container {
+    width: 92%;
+    padding: 1.2rem;
+    border-radius: 15px;
+    max-height: calc(100vh - 70px);
+  }
+
+  h1 {
+    margin-bottom: 0.8rem;
+  }
+
+  .subtitle {
+    margin-bottom: 1.2rem;
+  }
+
+  .next-button {
+    margin-top: 0.8rem;
+  }
+
+  .audio-controls {
+    bottom: 12px;
+    right: 12px;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .audio-controls input {
+    width: 70px;
+  }
+}
+
+/* Small Mobile (375px) */
+@media (max-width: 375px) {
+  .container {
+    width: 94%;
+    padding: 1rem;
+    max-height: calc(100vh - 65px);
+  }
+
+  .audio-controls {
+    bottom: 10px;
+    right: 10px;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .audio-controls input {
+    width: 60px;
+  }
+}
+
+/* Extra Small Mobile (320px) */
+@media (max-width: 320px) {
+  .container {
+    width: 95%;
+    padding: 0.8rem;
+    max-height: calc(100vh - 60px);
+  }
+
+  .subtitle {
+    margin-bottom: 1rem;
+  }
+
+  .next-button {
+    margin-top: 0.6rem;
+  }
+
+  .audio-controls {
+    bottom: 8px;
+    right: 8px;
+    padding: 5px 7px;
+    gap: 5px;
+  }
+
+  .audio-controls button {
+    padding: 3px;
+  }
+
+  .audio-controls input {
+    width: 50px;
+  }
+}
+
+/* ==================== ORIENTATION SPECIFIC ==================== */
+
+/* Portrait Mode - Taller screens */
+@media (orientation: portrait) {
+  .container {
+    max-height: calc(100vh - 80px);
+  }
+}
+
+/* Landscape Mode - Wider screens */
+@media (orientation: landscape) {
+  .container {
+    max-height: calc(100vh - 70px);
+    padding: 1.2rem 2rem;
+  }
+
+  h1 {
+    margin-bottom: 0.8rem;
+  }
+
+  .subtitle {
+    margin-bottom: 1.2rem;
+  }
+}
+
+/* ==================== VERY SHORT SCREENS ==================== */
+@media (max-height: 600px) {
+  .container {
+    padding: 1rem 1.5rem;
+    max-height: calc(100vh - 60px);
+  }
+
+  h1 {
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    margin-bottom: 0.8rem;
+  }
+
+  .next-button {
+    margin-top: 0.5rem;
+    padding: 0.6rem 1.8rem;
+  }
+}
+
+/* ==================== VERY TALL SCREENS ==================== */
+@media (min-height: 900px) {
+  .container {
+    max-height: calc(100vh - 120px);
+    padding: 2.5rem;
+  }
+}
+
+/* ==================== TOUCH DEVICE OPTIMIZATIONS ==================== */
+@media (hover: none) and (pointer: coarse) {
+  .next-button {
+    padding: 1rem 2.5rem;
+    font-size: 1.3rem;
+  }
+
+  .audio-controls button {
+    padding: 8px;
+    font-size: 1.4rem;
+  }
+}
+
+/* ==================== HIGH DPI SCREENS ==================== */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  h1 {
+    text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.9);
+  }
+
+  .subtitle {
+    text-shadow: 1px 1px 5px rgba(255, 255, 255, 0.7);
+  }
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==================== CUSTOM SCROLLBAR ==================== */
+.container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.container::-webkit-scrollbar-thumb {
+  background: rgba(255, 105, 180, 0.5);
+  border-radius: 10px;
+}
+
+.container::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 105, 180, 0.7);
+}
+
+/* ==================== SAFE AREA INSETS (iPhone X and newer) ==================== */
+@supports (padding: max(0px)) {
+  .container {
+    padding-left: max(2rem, env(safe-area-inset-left));
+    padding-right: max(2rem, env(safe-area-inset-right));
+    padding-bottom: max(2rem, env(safe-area-inset-bottom));
+  }
+
+  .audio-controls {
+    bottom: max(20px, env(safe-area-inset-bottom));
+    right: max(20px, env(safe-area-inset-right));
+  }
+}
+
+/* ==================== FALLBACK FOR OLDER BROWSERS ==================== */
+@supports not (backdrop-filter: blur(5px)) {
+  .container {
+    background-color: rgba(255, 255, 255, 0.35);
+  }
+}

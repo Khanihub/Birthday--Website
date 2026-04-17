@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Zumra!</title>
+    <link rel="stylesheet" href="index.css" />
+    <style>
+      /* Small overlay to help with autoplay on strict browsers */
+      #start-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 154, 158, 0.95);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        backdrop-filter: blur(10px);
+      }
+
+      #start-overlay.show {
+        display: flex;
+      }
+
+      .start-message {
+        text-align: center;
+        color: white;
+        animation: bounce-in 1s forwards;
+      }
+
+      .start-message h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: #ff1493;
+        text-shadow: 2px 2px 8px rgba(255, 255, 255, 0.8);
+      }
+
+      .start-message button {
+        padding: 1rem 3rem;
+        font-size: 1.5rem;
+        background: linear-gradient(45deg, #ff1493, #8a2be2);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(255, 20, 147, 0.5);
+        transition: all 0.3s ease;
+        margin-top: 1rem;
+      }
+
+      .start-message button:hover {
+        transform: scale(1.05) translateY(-5px);
+        box-shadow: 0 6px 20px rgba(255, 20, 147, 0.7);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Start overlay - shown only if autoplay fails -->
+    <div id="start-overlay">
+      <div class="start-message">
+        <h2>🎉 Click to Start the Celebration! 🎉</h2>
+        <button id="start-button">Let's Celebrate! 🎵</button>
+      </div>
+    </div>
+
+    <div class="container">
+      <h1>Happy Birthday, <br />My Girl! <br />🎉🎂</h1>
+      <div class="typewriter-container">
+        <div class="subtitle typewriter-text">
+          Hey Zumra! Ready for your special surprise? Click to continue!
+          <span class="cursor"></span>
+        </div>
+      </div>
+      <button class="next-button" onclick="goToNextPage()">Let's Go! ✨</button>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script>
+      // ===== ENHANCED AUTOPLAY SOLUTION =====
+      const audio = document.getElementById("birthday-song");
+      const playPauseBtn = document.getElementById("play-pause");
+      const volumeControl = document.getElementById("volume");
+      const startOverlay = document.getElementById("start-overlay");
+      const startButton = document.getElementById("start-button");
+      let isPlaying = false;
+      let autoplayAttempted = false;
+
+      // Set initial volume
+      audio.volume = volumeControl.value;
+
+      // Main function to start audio
+      function startAudio() {
+        const playPromise = audio.play();
+
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              // Autoplay started successfully
+              isPlaying = true;
+              playPauseBtn.innerHTML = '<i class="play-icon">⏸️</i>';
+              startOverlay.classList.remove("show");
+              console.log("🎵 Music started automatically!");
+            })
+            .catch((error) => {
+              // Autoplay was prevented - show overlay
+              console.log("Autoplay blocked, showing start button:", error);
+              if (!autoplayAttempted) {
+                startOverlay.classList.add("show");
+              }
+            });
+        }
+      }
+
+      // Strategy 1: Try autoplay immediately on DOMContentLoaded
+      document.addEventListener("DOMContentLoaded", () => {
+        console.log("Attempting autoplay on DOMContentLoaded...");
+        startAudio();
+        autoplayAttempted = true;
+      });
+
+      // Strategy 2: Try again on window load
+      window.addEventListener("load", () => {
+        if (!isPlaying) {
+          console.log("Attempting autoplay on window load...");
+          setTimeout(() => {
+            startAudio();
+          }, 100);
+        }
+      });
+
+      // Strategy 3: Start button click handler
+      startButton.addEventListener("click", () => {
+        startAudio();
+        startOverlay.classList.remove("show");
+      });
+
+      // Strategy 4: Auto-start on any user interaction (backup)
+      let interactionTriggered = false;
+      const handleInteraction = () => {
+        if (!isPlaying && !interactionTriggered) {
+          interactionTriggered = true;
+          console.log("Starting audio on user interaction...");
+          startAudio();
+
+          // Remove interaction listeners after first trigger
+          document.removeEventListener("click", handleInteraction);
+          document.removeEventListener("touchstart", handleInteraction);
+          document.removeEventListener("keydown", handleInteraction);
+        }
+      };
+
+      // Listen for user interactions
+      document.addEventListener("click", handleInteraction);
+      document.addEventListener("touchstart", handleInteraction);
+      document.addEventListener("keydown", handleInteraction);
+
+      // Play/Pause button functionality
+      playPauseBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+
+        if (isPlaying) {
+          audio.pause();
+          playPauseBtn.innerHTML = '<i class="play-icon">▶️</i>';
+          isPlaying = false;
+        } else {
+          audio
+            .play()
+            .then(() => {
+              playPauseBtn.innerHTML = '<i class="play-icon">⏸️</i>';
+              isPlaying = true;
+            })
+            .catch((error) => {
+              console.log("Play failed:", error);
+            });
+        }
+      });
+
+      // Volume control
+      volumeControl.addEventListener("input", () => {
+        audio.volume = volumeControl.value;
+      });
+
+      // Update play button state when audio plays/pauses
+      audio.addEventListener("play", () => {
+        isPlaying = true;
+        playPauseBtn.innerHTML = '<i class="play-icon">⏸️</i>';
+      });
+
+      audio.addEventListener("pause", () => {
+        isPlaying = false;
+        playPauseBtn.innerHTML = '<i class="play-icon">▶️</i>';
+      });
+
+      // Function to go to next page
+      function goToNextPage() {
+        gsap.to(".next-button", {
+          scale: 1.2,
+          yoyo: true,
+          repeat: 1,
+          duration: 0.3,
+          onComplete: () => {
+            window.location.href = "memorylane.html";
+          },
+        });
+      }
+
+      // Create confetti, balloons, hearts, and stars
+      function createFloatingElements() {
+        const colors = [
+          "#FF1493",
+          "#8A2BE2",
+          "#FFD700",
+          "#FF4500",
+          "#00BFFF",
+          "#32CD32",
+        ];
+        const elements = ["confetti", "balloon", "heart", "star"];
+        const confettiShapes = ["▲", "■", "●", "★", "♥", "♦", "✦", "✧"];
+
+        for (let i = 0; i < 100; i++) {
+          setTimeout(() => {
+            const element = document.createElement("div");
+
+            const elementType =
+              elements[Math.floor(Math.random() * elements.length)];
+            element.className = elementType;
+
+            element.style.left = Math.random() * 100 + "vw";
+            element.style.top = -30 + "px";
+
+            const color = colors[Math.floor(Math.random() * colors.length)];
+
+            if (elementType === "confetti") {
+              const shape =
+                confettiShapes[
+                  Math.floor(Math.random() * confettiShapes.length)
+                ];
+              element.innerHTML = shape;
+              element.style.color = color;
+              element.style.fontSize = Math.random() * 20 + 10 + "px";
+              element.style.transform = `rotate(${Math.random() * 360}deg)`;
+            } else if (elementType === "balloon") {
+              element.innerHTML = "🎈";
+              element.style.fontSize = Math.random() * 30 + 20 + "px";
+              element.style.filter = `hue-rotate(${Math.random() * 360}deg)`;
+            } else if (elementType === "heart") {
+              element.innerHTML = "❤️";
+              element.style.fontSize = Math.random() * 20 + 10 + "px";
+              element.style.filter = `hue-rotate(${Math.random() * 360}deg)`;
+            } else if (elementType === "star") {
+              element.innerHTML = "✨";
+              element.style.fontSize = Math.random() * 15 + 10 + "px";
+            }
+
+            document.body.appendChild(element);
+
+            gsap.to(element, {
+              y: window.innerHeight + 100,
+              x: "+=" + (Math.random() * 200 - 100),
+              rotation: Math.random() * 360,
+              duration: Math.random() * 10 + 5,
+              ease: "power1.out",
+              onComplete: () => {
+                if (element.parentNode) {
+                  document.body.removeChild(element);
+                }
+              },
+            });
+
+            if (Math.random() > 0.7) {
+              gsap.to(element, {
+                opacity: 0.5,
+                yoyo: true,
+                repeat: -1,
+                duration: 0.5,
+                ease: "sine.inOut",
+              });
+            }
+          }, i * 200);
+        }
+      }
+
+      // Start floating elements on load
+      window.addEventListener("load", createFloatingElements);
+
+      // Create new elements periodically
+      setInterval(createFloatingElements, 5000);
+
+      // Add sparkle effect to heading
+      gsap.to("h1", {
+        textShadow:
+          "0 0 10px rgba(255, 255, 255, 1), 0 0 20px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 20, 147, 0.6)",
+        repeat: -1,
+        yoyo: true,
+        duration: 2,
+      });
+
+      // Responsive adjustments
+      function handleResize() {
+        // Add responsive adjustments if needed
+      }
+
+      window.addEventListener("resize", handleResize);
+      handleResize();
+    </script>
+
+    <script src="music-player.js"></script>
+  </body>
+</html>

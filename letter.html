@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Special Surprise For You ✨</title>
+    <link rel="stylesheet" href="letter.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>For My Dearest Zumra ❤️</h1>
+      </header>
+
+      <div class="letter-container">
+        <div class="letter" id="typed-text"></div>
+      </div>
+
+      <div class="video-container" id="video-message">
+        <!-- Replace with your video embed code -->
+        <iframe src="about:blank" frameborder="0" allowfullscreen></iframe>
+      </div>
+
+      <div class="navigation">
+        <a href="javascript:history.back()" class="back-button">
+          <i class="fas fa-arrow-left"></i> Back to Birthday Cake
+        </a>
+      </div>
+    </div>
+
+    <!-- Modal for Surprise -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.5.1/confetti.browser.min.js"></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Fade in animation
+        setTimeout(() => {
+          document.querySelector(".container").style.opacity = 1;
+        }, 500);
+
+        // Typewriter effect for letter
+        const letterContent =
+          "My dearest friend,\n\nAs I sit here thinking about all our memories together, I can't help but smile. From our morning updates(sharing) right after reaching school to our spontaneous adventures, you've filled my life with so much joy and laughter. You've been my shoulder to cry on, my partner in crime, and my biggest supporter.\n\nOn your special day, I want you to know how grateful I am to have you in my life. You make every day brighter just by being you - kind, funny, and incredibly thoughtful.\n\nHappy Birthday to my favorite person in the world! Here's to many more years of friendship, laughter, and creating memories together.\n\nWith all my love,\n[Noor e Haram]";
+
+        new Typed("#typed-text", {
+          strings: [letterContent],
+          typeSpeed: 30,
+          showCursor: true,
+          cursorChar: "|",
+          onComplete: function () {
+            setTimeout(() => {
+              document
+                .querySelector(".surprise-button")
+                .classList.add(
+                  "animate__animated",
+                  "animate__pulse",
+                  "animate__infinite",
+                );
+            }, 1000);
+          },
+        });
+
+        // Create floating elements
+        const floatingElements = [
+          { type: "heart", color: "#ff6b8a", size: "20px" },
+          { type: "heart", color: "#f48fb1", size: "30px" },
+          { type: "star", color: "#ffd54f", size: "25px" },
+          { type: "star", color: "#ffecb3", size: "15px" },
+          { type: "teddy", emoji: "🧸", size: "30px" },
+          { type: "sparkle", emoji: "✨", size: "25px" },
+          { type: "sparkle", emoji: "✨", size: "20px" },
+          { type: "heart", color: "#ff6b8a", size: "25px" },
+          { type: "star", color: "#ffd54f", size: "20px" },
+          { type: "teddy", emoji: "🧸", size: "25px" },
+        ];
+
+        floatingElements.forEach((element, index) => {
+          createFloatingElement(element, index);
+        });
+
+        // Cursor effect
+        document.addEventListener("mousemove", createCursorEffect);
+
+        // Surprise button functionality
+        const surpriseButton = document.getElementById("surprise-button");
+        const modalOverlay = document.getElementById("modal-overlay");
+        const modalClose = document.getElementById("modal-close");
+        const clickSound = document.getElementById("click-sound");
+
+        surpriseButton.addEventListener("click", function () {
+          clickSound.play();
+          modalOverlay.classList.add("active");
+          confetti({
+            particleCount: 100,
+            spread: 70,
+            origin: { y: 0.6 },
+          });
+        });
+
+        modalClose.addEventListener("click", function () {
+          modalOverlay.classList.remove("active");
+        });
+
+        // Helper Functions
+        function createFloatingElement(element, index) {
+          const floatingElement = document.createElement("div");
+          floatingElement.classList.add("floating-element");
+
+          if (element.emoji) {
+            floatingElement.textContent = element.emoji;
+            floatingElement.style.fontSize = element.size;
+          } else if (element.type === "heart") {
+            floatingElement.innerHTML = '<i class="fas fa-heart"></i>';
+            floatingElement.style.color = element.color;
+            floatingElement.style.fontSize = element.size;
+          } else if (element.type === "star") {
+            floatingElement.innerHTML = '<i class="fas fa-star"></i>';
+            floatingElement.style.color = element.color;
+            floatingElement.style.fontSize = element.size;
+          }
+
+          // Random positioning
+          const randomX = Math.random() * window.innerWidth;
+          const randomY = Math.random() * window.innerHeight;
+          floatingElement.style.left = `${randomX}px`;
+          floatingElement.style.top = `${randomY}px`;
+
+          // Animation duration and delay
+          const duration = 5 + Math.random() * 10;
+          const delay = Math.random() * 5;
+          floatingElement.style.animationDuration = `${duration}s`;
+          floatingElement.style.animationDelay = `${delay}s`;
+
+          document.body.appendChild(floatingElement);
+        }
+
+        function createCursorEffect(e) {
+          const cursorEffect = document.createElement("div");
+          cursorEffect.classList.add("cursor-effect");
+          cursorEffect.style.left = `${e.pageX}px`;
+          cursorEffect.style.top = `${e.pageY}px`;
+          document.body.appendChild(cursorEffect);
+
+          setTimeout(() => {
+            cursorEffect.style.opacity = 1;
+            cursorEffect.style.transform = `translate(-50%, -50%) scale(${Math.random() * 0.5 + 0.5})`;
+
+            setTimeout(() => {
+              cursorEffect.style.opacity = 0;
+              setTimeout(() => {
+                cursorEffect.remove();
+              }, 500);
+            }, 300);
+          }, 10);
+        }
+      });
+    </script>
+
+    <script src="music-player.js"></script>
+  </body>
+</html>
